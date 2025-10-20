@@ -1,0 +1,348 @@
+/*-- NEW LIGHTER COLOR PALETTE --*/
+/* Primary Accent (Teal): #14b8a6 */
+/* Secondary Accent (Amber): #f59e0b */
+/* Light Backgrounds: #f8fafc (slate-50), #ffffff (pure white), #e0fbf9 (teal-light) */
+
+/*=================================================================
+  1. Sophisticated Gradient Background -- Light Version
+=================================================================*/
+.hero-gradient-bg, .hero-container {
+    background: radial-gradient(ellipse at top left, #e0fbf9 0%, #f8fafc 70%);
+    position: relative;
+    overflow: hidden;
+}
+
+/*=================================================================
+  2. Gradient Text for the Headline (Amber retained for contrast)
+=================================================================*/
+.gradient-text {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b); /* Amber Gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/*=================================================================
+  3. Professional Call-to-Action Button (lighter hover)
+=================================================================*/
+.cta-button {
+    background-color: #14b8a6; /* teal-500 */
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: none;
+}
+.cta-button:hover {
+    transform: translateY(-4px);
+    background-color: #0fb3a1; /* lighter teal hover */
+    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+}
+.cta-button .icon {
+    transition: transform 0.3s ease;
+}
+.cta-button:hover .icon {
+    transform: translateX(4px);
+}
+
+/*=================================================================
+  4. Enhanced Image Styling with a Soft Glow in Light Mode
+=================================================================*/
+.hero-image {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 50px 15px rgba(20, 184, 166, 0.15); /* Subtle teal glow */
+    transform: rotate3d(0, -1, 0, 15deg);
+    transition: transform 0.4s ease;
+    background-color: white;
+}
+.hero-image:hover {
+    transform: rotate3d(0, 0, 0, 0deg) scale(1.05);
+}
+
+/*=================================================================
+  5. Decorative Blobs (light & airy colors)
+=================================================================*/
+.decorative-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.15;
+    z-index: 0;
+}
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    top: -150px;
+    left: -150px;
+    background-color: #14b8a6; /* Teal */
+}
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    right: -100px;
+    background-color: #fbbf24; /* lighter Amber */
+}
+
+/*=================================================================
+  6. Hero Content Wrapper
+=================================================================*/
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/*=================================================================
+  7. Floating Image & Typing Animations
+=================================================================*/
+/* Unchanged; amber cursor still works well on light background */
+.floating-image {
+    animation: floatAnimation 6s ease-in-out infinite;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 60px 10px rgba(20, 184, 166, 0.1);
+}
+.typing-effect {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: .15em solid #fbbf24;
+    animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+}
+
+/*=================================================================
+  8. Particle Background (brightened)
+=================================================================*/
+.particles-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
+}
+.particle {
+    position: absolute; background: #14b8a6; border-radius: 50%; opacity: 0.3; animation: rise 10s infinite linear;
+}
+
+/*=================================================================
+  9. Entrance Animations - keep as is
+=================================================================*/
+
+/*=================================================================
+  10. Feature Card (light glass effect)
+=================================================================*/
+.feature-card {
+    background-color: rgba(255, 255, 255, 0.85); /* white translucent */
+    border: 1px solid rgba(20, 184, 166, 0.3); /* subtle teal border */
+    border-radius: 1rem;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    text-align: center;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(20, 184, 166, 0.1);
+}
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    background-color: #e0faf7; /* very light teal */
+    border-color: #14b8a6; /* teal */
+    box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+}
+.icon-circle {
+    background: linear-gradient(135deg, #14b8a6, #fbbf24); /* teal to amber */
+    width: 5rem; height: 5rem; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(20, 184, 166, 0.2);
+}
+.feature-card:hover .icon-circle {
+    transform: rotate(15deg) scale(1.1);
+    box-shadow: 0 12px 30px rgba(245, 191, 36, 0.4); /* amber glow */
+}
+
+/*=================================================================
+  11. About Section (light background)
+=================================================================*/
+.about-section-bg {
+    background-color: #e0fbf9; /* very light teal */
+    position: relative; overflow: hidden;
+}
+.image-frame::before {
+    border: 2px solid #14b8a6; /* Teal */
+}
+/* Other about styles remain the same with lighter emphasis */
+.highlight-text {
+    color: #16675a; /* darker teal shade */
+    font-weight: 600;
+}
+.accent-line {
+    background: linear-gradient(90deg, #14b8a6, #fbbf24);
+}
+
+/*=================================================================
+  12. Progress/To-Do Section (light mode)
+=================================================================*/
+.progress-section-bg {
+    position: relative; overflow: hidden;
+    background-color: #f8fafc; /* very light */
+    background-image:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.15), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.10), transparent 40%);
+}
+.task-container {
+    background-color: rgba(255, 255, 255, 0.85); /* white translucent */
+    border: 1px solid rgba(20, 184, 166, 0.25);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.1);
+}
+
+/*=================================================================
+  13. Courses Section (lighter)
+=================================================================*/
+.courses-section-bg {
+    background-color: #f8fafc; /* very light slate */
+    position: relative; overflow: hidden;
+    background-image:
+        radial-gradient(ellipse at top right, rgba(20, 184, 166, 0.05), transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(245, 158, 11, 0.05), transparent 50%);
+}
+.category-title {
+    color: #0d9488; /* medium teal */
+}
+.category-title::after {
+    background: linear-gradient(90deg, #14b8a6, #f59e0b);
+}
+.course-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(20, 184, 166, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 2px 12px rgba(20, 184, 166, 0.07);
+}
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 32px rgba(20, 184, 166, 0.2);
+    border-color: #14b8a6;
+}
+.course-card-image {
+    transition: transform 0.4s ease;
+}
+.course-card:hover .course-card-image {
+    transform: scale(1.05);
+}
+.learn-more-link:hover .arrow-icon {
+    transform: translateX(4px);
+}
+
+/*=================================================================
+  14. Footer (light theme)
+=================================================================*/
+.footer-bg {
+    background-color: #f1f5f9;
+    position: relative;
+    border-top: 1px solid rgba(20, 184, 166, 0.15);
+    color: #475569;
+}
+.footer-bg::before {
+    background: linear-gradient(90deg, transparent, #14b8a6, #f59e0b, transparent);
+    opacity: 0.4;
+}
+.footer-title::after {
+    background: linear-gradient(90deg, #14b8a6, #fbbf24);
+}
+.footer-link:hover {
+    color: #14b8a6;
+    transform: translateX(5px);
+}
+.social-icon a {
+    background-color: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.2);
+    color: #16675a;
+}
+.social-icon a:hover {
+    background-color: #14b8a6;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/*=================================================================
+  15. Back to Top Button (light version)
+=================================================================*/
+#back-to-top {
+    position: fixed;
+    bottom: -50px;
+    right: 20px;
+    background-color: #14b8a6;
+    color: white;
+    transition: bottom 0.4s ease-in-out;
+}
+#back-to-top.visible {
+    bottom: 20px;
+}
+#back-to-top:hover {
+    background-color: #0fb3a1;
+}
+
+/*=================================================================
+  16. Lightweight & Fast-Loading Alternatives with light versions
+=================================================================*/
+/* Apply lighter background-colors, remove heavy shadows, blur, filters,
+and always keep accessible color contrasts*/
+
+/*=================================================================
+  17. Responsive Styles for Mobile Devices (unchanged, but colors adapted)
+=================================================================*/
+
+/* Add any necessary light-theme tweaks inside existing media queries */
+/* ==========================================================
+   FILE: assets/css/main.css (Custom/Non-Utility CSS)
+   PURPOSE: Defines custom animations for Scroll Reveal and Parallax.
+   ========================================================== */
+
+/* The remaining CSS (colors, sizes, flex/grid) is handled by the utility classes
+   directly in the index.php file (e.g., bg-white, text-teal-600, flex, etc.). */
+
+/* --- Parallax/Floating Shapes Animation --- */
+.parallax-shape { 
+    /* Defined in index.php inline style: position: absolute; opacity: 0.4; filter: blur(2px); */
+    animation: float 18s ease-in-out infinite alternate; 
+}
+@keyframes float { 
+    0% { transform: translate(0, 0) rotate(0deg); } 
+    100% { transform: translate(30px, -20px) rotate(5deg); } 
+}
+
+/* --- Scroll Reveal Animations --- */
+.scroll-reveal {
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.slide-up { 
+    transform: translateY(40px); 
+}
+.slide-left { 
+    transform: translateX(-40px); 
+}
+.scroll-reveal.visible { 
+    opacity: 1; 
+    transform: translate(0, 0); 
+}
+
+/* --- Ripple Effect (CSS component) --- */
+.ripple-effect { 
+    position: relative; 
+    overflow: hidden; 
+}
+.ripple-effect:after {
+    content: ""; position: absolute; width: 0; height: 0; top: 50%; left: 50%;
+    background: rgba(255, 255, 255, 0.4); opacity: 0; border-radius: 50%;
+    transform: translate(-50%, -50%); transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+.ripple-effect:active:after { 
+    width: 300%; 
+    height: 300%; 
+    opacity: 1; 
+    transition: 0s; 
+}

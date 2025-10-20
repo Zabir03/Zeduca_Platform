@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" href="image/al.svg">
+    <title>Feedback - Zeduca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-input {
+            background-color: #334155; /* slate-700 */
+            border-color: #475569; /* slate-600 */
+            color: #cbd5e1; /* slate-300 */
+        }
+        .form-input:focus {
+            background-color: #475569; /* slate-600 */
+            border-color: #14b8a6; /* teal-500 */
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <header class="bg-slate-800 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="main-page.php" class="text-3xl font-bold text-teal-500">Zeduca</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="main-page.php#home" class="text-slate-300 hover:text-white font-medium">Home</a>
+                <a href="main-page.php#about" class="text-slate-300 hover:text-white font-medium">About</a>
+                <a href="main-page.php#courses" class="text-slate-300 hover:text-white font-medium">Courses</a>
+                <a href="main-page.php#contact" class="text-teal-400 font-semibold">Contact</a>
+            </div>
+            <a href="login.html" class="hidden md:block bg-teal-600 text-white px-6 py-2 rounded-full hover:bg-teal-700 transition-colors">Get Started</a>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-2xl text-teal-500"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 px-6 pt-2 pb-4">
+            <a href="main-page.php#home" class="block py-2 text-slate-300 hover:text-white">Home</a>
+            <a href="main-page.php#about" class="block py-2 text-slate-300 hover:text-white">About</a>
+            <a href="main-page.php#courses" class="block py-2 text-slate-300 hover:text-white">Courses</a>
+            <a href="main-page.php#contact" class="block py-2 text-slate-300 hover:text-white">Contact</a>
+            <a href="login.html" class="block mt-2 bg-teal-600 text-white text-center px-6 py-2 rounded-full hover:bg-teal-700 transition-colors">Get Started</a>
+        </div>
+    </header>
+
+    <main class="py-16 md:py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <a href="main-page.php#contact" class="text-teal-400 hover:text-teal-300 mb-4 inline-block"><i class="fas fa-arrow-left mr-2"></i> Back to Home</a>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white">We Value Your Feedback</h1>
+                <p class="text-lg text-slate-400 mt-2 max-w-2xl mx-auto">Your thoughts and suggestions are important to us. Let us know how we can improve.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-slate-800 p-8 md:p-10 rounded-xl shadow-2xl">
+                <form action="#" method="POST">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+                            <input type="text" name="name" id="name" required class="form-input w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="John Doe">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                            <input type="email" name="email" id="email" required class="form-input w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="you@example.com">
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-slate-300 mb-2">Subject</label>
+                            <input type="text" name="subject" id="subject" required class="form-input w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="Regarding the C-Programming course">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Your Feedback</label>
+                            <textarea name="message" id="message" rows="6" required class="form-input w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="I really enjoyed the course, but I think..."></textarea>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="w-full bg-teal-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-teal-500">
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-800 border-t border-slate-700 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-teal-500">Zeduca</h3>
+                    <p class="text-slate-400">Your journey to knowledge starts here. We are committed to providing the best learning experience.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="main-page.php#about" class="text-slate-400 hover:text-white">About Us</a></li>
+                        <li class="mb-2"><a href="main-page.php#courses" class="text-slate-400 hover:text-white">Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Contact Us</h4>
+                    <ul>
+                        <li class="mb-2 flex items-center"><i class="fas fa-map-marker-alt mr-2 text-teal-500"></i> Greater Noida, UP, India</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-envelope mr-2 text-teal-500"></i> contact@zeduca.com</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-phone mr-2 text-teal-500"></i> +91 123 456 7890</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 mt-8 pt-6 text-center text-slate-500">
+                <p>&copy; 2025 Zeduca. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

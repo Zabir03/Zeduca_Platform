@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" href="image/al.svg">
+    <title>Operating System Guide - Zeduca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+        .sidebar-link { transition: background-color 0.2s ease, color 0.2s ease; }
+        .sidebar-link.active {
+            background-color: #14b8a6; /* teal-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .sidebar-link:not(.active):hover { background-color: #f1f5f9; /* slate-100 */ }
+        .dark .sidebar-link.active, .dark .sidebar-link:hover {
+             background-color: #14b8a6;
+             color: white;
+        }
+        .dark .sidebar-link:not(.active) {
+            background-color: transparent;
+            color: #cbd5e1;
+        }
+        .content-section h2 {
+            border-left: 4px solid #14b8a6; /* teal-500 */
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+
+    <div class="container mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col md:flex-row gap-8">
+        
+        <aside class="w-full md:w-1/4 lg:w-1/5">
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-4 sticky top-4 md:top-24 shadow-sm border border-slate-200/80 dark:border-slate-700/50">
+                <button id="sidebar-toggle-button" class="md:hidden flex justify-between items-center w-full text-left">
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white">OS Topics</h2>
+                    <i id="sidebar-icon" class="fas fa-chevron-down text-slate-500 transition-transform"></i>
+                </button>
+                <h2 class="hidden md:block text-xl font-bold text-slate-800 dark:text-white mb-4">OS Topics</h2>
+                <div id="sidebar-menu" class="hidden md:block mt-4 md:mt-0">
+                    <nav id="sidebar-nav" class="flex flex-col space-y-1">
+                        <a href="#" class="sidebar-link active w-full text-left p-3 rounded-md" data-target="intro-os">Introduction</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="types-os">Types of OS</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="process-os">Process Management</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="scheduling-os">CPU Scheduling</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="sync-os">Process Synchronization</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="deadlock-os">Deadlock</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="memory-os">Memory Management</a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content" class="w-full md:w-3/4 lg:w-4/5">
+            <div class="text-left mb-12">
+                <a href="operatingSystem-view.php" class="text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300 mb-4 inline-block font-semibold"><i class="fas fa-arrow-left mr-2"></i> Back to OS Hub</a>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">The Complete Guide to Operating Systems</h1>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">Core concepts for interviews and beyond.</p>
+            </div>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl p-8 md:p-12">
+                
+                <div id="intro-os" class="content-section space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">1. Introduction to OS</h2>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Definition:</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">An OS is system software that manages hardware and software resources, providing services for computer programs.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">Functions:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li>Process, Memory, File, and I/O management</li>
+                            <li>Security & Protection</li>
+                            <li>User Interface (CLI, GUI)</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>What is an OS and its main functions?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="types-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">2. Types of Operating Systems</h2>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><strong>Multitasking OS:</strong> Allows multiple tasks to run concurrently (e.g., Windows, Linux).</li>
+                        <li><strong>Real-time OS (RTOS):</strong> Has strict time constraints (e.g., in aircraft, medical devices).</li>
+                    </ul>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Difference between multiprogramming, multitasking, and multiprocessing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="process-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">3. Process Management</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">A <strong>Process</strong> is a program in execution. A <strong>Thread</strong> is a lightweight process, a unit of execution within a process.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">Process States:</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">New → Ready → Running → Waiting → Terminated</p>
+                    </div>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>What is the difference between a process and a thread?</li>
+                            <li>What is a Process Control Block (PCB)?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="scheduling-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">4. CPU Scheduling</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">The OS decides which process in the ready queue gets the CPU.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">Scheduling Algorithms:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>FCFS (First Come First Serve):</strong> Non-preemptive, simple but can lead to the convoy effect.</li>
+                            <li><strong>SJF (Shortest Job First):</strong> Optimal but requires predicting the future burst time.</li>
+                            <li><strong>Round Robin (RR):</strong> Preemptive, uses a time slice (quantum). Good for time-sharing systems.</li>
+                            <li><strong>Priority Scheduling:</strong> Can lead to starvation, which can be solved by aging.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Difference between preemptive & non-preemptive scheduling.</li>
+                            <li>Explain starvation and aging.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sync-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">5. Process Synchronization</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Ensures that concurrent processes do not interfere with each other when accessing shared resources, preventing <strong>Race Conditions</strong>.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">Solutions:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Mutex (Mutual Exclusion):</strong> A lock that only one thread can acquire at a time.</li>
+                            <li><strong>Semaphore:</strong> A counter that controls access to a shared resource. Can be binary (like a mutex) or counting.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>What is a race condition?</li>
+                            <li>Explain the difference between a semaphore and a mutex.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="deadlock-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">6. Deadlock</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">A situation where two or more processes are blocked forever, waiting for each other.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">Four Necessary Conditions:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li>Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>What are the four necessary conditions for a deadlock?</li>
+                            <li>Explain the difference between deadlock prevention and avoidance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="memory-os" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">7. Memory Management</h2>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><strong>Fragmentation:</strong> Internal (wasted space within a partition) and External (wasted space between partitions).</li>
+                        <li><strong>Paging:</strong> Divides memory into fixed-size frames and processes into pages. Solves external fragmentation.</li>
+                        <li><strong>Segmentation:</strong> Divides memory into logical segments (code, data, stack).</li>
+                        <li><strong>Virtual Memory:</strong> A technique that allows the execution of processes that may not be completely in memory. Enables demand paging.</li>
+                        <li><strong>Page Replacement Algorithms:</strong> FIFO, LRU (Least Recently Used), Optimal.</li>
+                    </ul>
+                    <div class="mt-6 bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Compare Paging vs. Segmentation.</li>
+                            <li>Explain Internal vs. External fragmentation.</li>
+                            <li>What is thrashing?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="timer-display" class="hidden fixed bottom-5 right-5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white px-4 py-2 rounded-lg shadow-2xl border border-slate-300 dark:border-teal-500/50">
+        <p class="text-sm">Time on <strong id="section-name" class="text-teal-600 dark:text-teal-400"></strong>: <span id="time-spent" class="font-mono font-bold"></span></p>
+    </div>
+
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-12 mt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-teal-500">Zeduca</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Your journey to knowledge starts here.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="main-page.php#about" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">About Us</a></li>
+                        <li class="mb-2"><a href="main-page.php#courses" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Contact Us</h4>
+                    <ul class="text-slate-600 dark:text-slate-400">
+                        <li class="mb-2 flex items-center"><i class="fas fa-map-marker-alt mr-2 text-teal-500"></i> Greater Noida, UP</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-envelope mr-2 text-teal-500"></i> contact@zeduca.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-700 mt-8 pt-6 text-center text-slate-500">
+                <p>&copy; 2025 Zeduca. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-toggle-sun');
+        const moonIcon = document.getElementById('theme-toggle-moon');
+        
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(sunIcon) sunIcon.classList.add('hidden');
+                if(moonIcon) moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(sunIcon) sunIcon.classList.remove('hidden');
+                if(moonIcon) moonIcon.classList.add('hidden');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme(prefersDark ? 'dark' : 'light');
+        }
+
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const newTheme = isDark ? 'light' : 'dark';
+                localStorage.setItem('theme', newTheme);
+                applyTheme(newTheme);
+            });
+        }
+
+        // --- Sidebar Accordion Logic for Mobile ---
+        const sidebarToggleButton = document.getElementById('sidebar-toggle-button');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const sidebarIcon = document.getElementById('sidebar-icon');
+        if (sidebarToggleButton) {
+            sidebarToggleButton.addEventListener('click', () => {
+                sidebarMenu.classList.toggle('hidden');
+                sidebarIcon.classList.toggle('rotate-180');
+            });
+        }
+        
+        // --- Timer Logic ---
+        const timerDisplay = document.getElementById('timer-display');
+        const sectionNameEl = document.getElementById('section-name');
+        const timeSpentEl = document.getElementById('time-spent');
+        let timerInterval;
+        let seconds = 0;
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${secs}`;
+        }
+
+        function startTimer(sectionName) {
+            if (timerInterval) clearInterval(timerInterval);
+            seconds = 0;
+            sectionNameEl.textContent = sectionName;
+            timeSpentEl.textContent = formatTime(seconds);
+            timerDisplay.classList.remove('hidden');
+
+            timerInterval = setInterval(() => {
+                seconds++;
+                timeSpentEl.textContent = formatTime(seconds);
+            }, 1000);
+        }
+
+        // --- Sidebar Navigation Logic ---
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const contentSections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const mainContent = document.getElementById('main-content');
+
+        if(sidebarNav) {
+            const initialActiveLink = document.querySelector('.sidebar-link.active');
+            if (initialActiveLink) {
+                startTimer(initialActiveLink.textContent.trim());
+            }
+
+            sidebarNav.addEventListener('click', (e) => {
+                const clickedLink = e.target.closest('.sidebar-link');
+                if (!clickedLink) return;
+                
+                e.preventDefault();
+
+                const targetId = clickedLink.dataset.target;
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    contentSections.forEach(section => section.classList.add('hidden'));
+                    targetSection.classList.remove('hidden');
+                }
+
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                clickedLink.classList.add('active');
+
+                startTimer(clickedLink.textContent.trim());
+
+                if (window.innerWidth < 768) {
+                    sidebarMenu.classList.add('hidden');
+                    sidebarIcon.classList.remove('rotate-180');
+                    mainContent.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

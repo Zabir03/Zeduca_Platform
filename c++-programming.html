@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" href="image/al.svg">
+    <title>C++ Language Tutorial - Zeduca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+        .sidebar-link { transition: background-color 0.2s ease, color 0.2s ease; }
+        .sidebar-link.active {
+            background-color: #0d9488; /* A slightly darker teal for active state */
+            color: white;
+            font-weight: 600;
+        }
+        .sidebar-link:not(.active):hover { background-color: #e0f2f7; /* Light cyan-50 for hover */ }
+        
+        .content-section h3 {
+            border-left: 3px solid #0d9488; /* Teal-700 */
+            padding-left: 0.75rem;
+            color: #0f766e; /* Darker teal for headings */
+        }
+        .content-section h4 {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600; /* semibold */
+            color: #14b8a6; /* teal-500 */
+            margin-top: 1.5rem; /* mt-6 */
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .aspect-video {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        .aspect-video > * {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+        pre {
+            background-color: #f8fafc; /* slate-50 */
+            color: #1e293b; /* slate-800 */
+            border: 1px solid #e2e8f0; /* slate-200 */
+        }
+        /* Specific adjustments for the light theme */
+        .text-slate-700 { color: #334155; } /* slate-700 for general text */
+        .text-slate-600 { color: #475569; } /* slate-600 for softer text */
+        .text-slate-900 { color: #0f172a; } /* slate-900 for main headings */
+    </style>
+</head>
+<body class="bg-white text-slate-700">
+
+    <div class="container mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col md:flex-row gap-8">
+        
+        <aside class="w-full md:w-1/4 lg:w-1/5">
+            <div class="bg-white rounded-lg p-4 sticky top-4 md:top-24 shadow-md border border-slate-200">
+                <button id="sidebar-toggle-button" class="md:hidden flex justify-between items-center w-full text-left">
+                    <h2 class="text-xl font-bold text-slate-800">C++ Topics</h2>
+                    <i id="sidebar-icon" class="fas fa-chevron-down text-slate-500 transition-transform"></i>
+                </button>
+                <h2 class="hidden md:block text-xl font-bold text-slate-800 mb-4">C++ Topics</h2>
+                <div id="sidebar-menu" class="hidden md:block mt-4 md:mt-0">
+                    <nav id="sidebar-nav" class="flex flex-col space-y-1">
+                        <a href="#" class="sidebar-link active w-full text-left p-3 rounded-md text-white" data-target="intro-cpp">Introduction</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="structure-cpp">Basic Structure</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="datatypes-cpp">Data Types & Variables</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="operators-cpp">Operators</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="control-cpp">Control Statements</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="functions-cpp">Functions</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="arrays-cpp">Arrays & Strings</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="pointers-cpp">Pointers & References</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="oop-cpp">OOP Concepts</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="files-cpp">File Handling</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="exceptions-cpp">Exception Handling</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="templates-cpp">Templates</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="stl-cpp">STL</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md text-slate-700 hover:text-slate-900" data-target="advanced-cpp">Advanced C++</a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content" class="w-full md:w-3/4 lg:w-4/5">
+            <a href="lang.php" class="text-teal-600 hover:text-teal-700 mb-6 inline-block font-semibold"><i class="fas fa-arrow-left mr-2"></i> Back to Languages</a>
+            <a href="compiler.php" target="_blank" class="inline-flex items-center bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-medium px-3 py-2 rounded-lg shadow-lg transition-transform transform hover:-translate-y-1 hover:shadow-2xl duration-300 mb-6 float-right text-sm">
+                <i class="fas fa-code mr-2"></i>
+                Try Code Editor
+            </a>
+
+            <div class="bg-white rounded-lg shadow-lg p-8 md:p-12 border border-slate-200">
+                
+                <div id="intro-cpp" class="content-section space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">1. Introduction to C++</h2>
+                    <h3 class="text-2xl font-bold pt-2">History & Purpose</h3>
+                    <p class="text-slate-700">Developed by Bjarne Stroustrup at Bell Labs, C++ was created as an extension of C to add object-oriented features, allowing for better organization of large-scale software.</p>
+                    <h3 class="text-2xl font-bold pt-2">Key Features</h3>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2">
+                        <li><strong>Hybrid Language:</strong> Combines low-level capabilities (like C) with high-level object-oriented features.</li>
+                        <li><strong>Performance:</strong> Known for its speed, making it a top choice for game engines and system software.</li>
+                        <li><strong>Object-Oriented:</strong> Fully supports OOP principles like encapsulation, inheritance, and polymorphism.</li>
+                        <li><strong>STL:</strong> The Standard Template Library provides a rich set of data structures and algorithms.</li>
+                    </ul>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+            
+                </div>
+
+                <div id="structure-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">2. Basic Structure of a C++ Program</h2>
+                    <p class="text-slate-700">Every C++ program has a fundamental structure that includes headers, a namespace, and a `main` function where execution begins.</p>
+                    <pre class="p-4 rounded-md overflow-x-auto"><code class="language-cpp">#include &lt;iostream&gt;
+
+// Use names for objects and variables from the standard library
+using namespace std;
+
+int main() {
+    // cout is used for output. &lt;&lt; is the insertion operator.
+    cout &lt;&lt; "Hello, World!"; 
+    
+    // return 0 indicates successful execution.
+    return 0;
+}
+</code></pre>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div> 
+
+                <div id="datatypes-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">3. Data Types and Variables</h2>
+                    <p class="text-slate-700">Variables are named storage locations. In C++, every variable has a data type that determines the kind of data it can hold.</p>
+                    <h3 class="text-2xl font-bold pt-2">Categories of Data Types</h3>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2">
+                        <li><strong>Primitive Types:</strong> <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>bool</code>.</li>
+                        <li><strong>Derived Types:</strong> <code>array</code>, <code>pointer</code>, <code>reference</code>.</li>
+                        <li><strong>User-Defined Types:</strong> <code>class</code>, <code>struct</code>, <code>enum</code>.</li>
+                    </ul>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div id="operators-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">4. Operators</h2>
+                    <p class="text-slate-700">Operators are symbols that perform operations. C++ has a wide range.</p>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2">
+                        <li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></li>
+                        <li><strong>Relational:</strong> <code>==</code>, <code>!=</code>, <code>></code>, <code><</code>, <code>>=</code>, <code><=</code></li>
+                        <li><strong>Logical:</strong> <code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</li>
+                    </ul>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+            
+                </div>
+
+                <div id="control-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">5. Control Statements</h2>
+                    <p class="text-slate-700">Control statements alter the flow of execution in a program.</p>
+                    <h3 class="text-2xl font-bold pt-2">Decision Making & Loops</h3>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2">
+                        <li><strong>Decision Making:</strong> <code>if-else</code>, <code>switch-case</code></li>
+                        <li><strong>Loops:</strong> <code>for</code>, <code>while</code>, <code>do-while</code> for repetitive tasks.</li>
+                        <li><strong>Jump Statements:</strong> <code>break</code>, <code>continue</code>, <code>goto</code> to alter loop flow.</li>
+                    </ul>
+                   <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+                
+                <div id="functions-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">6. Functions</h2>
+                    <p class="text-slate-700">Functions are blocks of reusable code. C++ supports function overloading (same name, different parameters).</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div id="arrays-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">7. Arrays and Strings</h2>
+                    <p class="text-slate-700">Arrays store multiple items of the same type. C++ has C-style character arrays and a more powerful <code>string</code> class.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+            
+                </div>
+
+                <div id="pointers-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">8. Pointers and References</h2>
+                    <p class="text-slate-700">Pointers store memory addresses. References are aliases for existing variables. Use <code>new</code> and <code>delete</code> for dynamic memory.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+            
+                </div>
+
+                <div id="oop-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">9. Object-Oriented Programming (OOP)</h2>
+                    <p class="text-slate-700">The core paradigm of C++, helping build modular and reusable code.</p>
+                    <h4 class="text-xl text-teal-600">(a) Classes and Objects</h4>
+                    <p class="text-slate-700">A class is a blueprint for creating objects (instances).</p>
+                    <h4 class="text-xl text-teal-600">(b) Encapsulation</h4>
+                    <p class="text-slate-700">Binding data and functions together, controlling access with <code>public</code>, <code>protected</code>, and <code>private</code>.</p>
+                    <h4 class="text-xl text-teal-600">(c) Inheritance</h4>
+                    <p class="text-slate-700">A class inheriting properties from another class to promote code reuse.</p>
+                    <h4 class="text-xl text-teal-600">(d) Polymorphism</h4>
+                    <p class="text-slate-700">"Many forms." Achieved via function overloading and virtual functions.</p>
+                    <h4 class="text-xl text-teal-600">(e) Abstraction</h4>
+                    <p class="text-slate-700">Hiding complex implementation details and showing only necessary features.</p>
+                   <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+            
+                </div>
+                
+                <div id="files-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">10. File Handling</h2>
+                    <p class="text-slate-700">C++ provides the <code>&lt;fstream&gt;</code> library to work with files, allowing you to read from and write to them.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div id="exceptions-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">11. Exception Handling</h2>
+                    <p class="text-slate-700">Provides a way to handle runtime errors gracefully using <code>try</code>, <code>catch</code>, and <code>throw</code> blocks.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div id="templates-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">12. Templates</h2>
+                    <p class="text-slate-700">Templates allow you to write generic programs. Function and class templates let you define code that works with any data type.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div id="stl-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">13. Standard Template Library (STL)</h2>
+                    <p class="text-slate-700">A set of template classes for common data structures and functions.</p>
+                    <ul class="list-disc list-inside text-slate-700 space-y-2">
+                        <li><strong>Containers:</strong> <code>vector</code>, <code>list</code>, <code>map</code>, <code>set</code>.</li>
+                        <li><strong>Algorithms:</strong> <code>sort()</code>, <code>find()</code>, <code>binary_search()</code>.</li>
+                        <li><strong>Iterators:</strong> Objects that act like pointers to access container elements.</li>
+                    </ul>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            
+
+                <div id="advanced-cpp" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">14. Advanced C++</h2>
+                    <p class="text-slate-700">Modern C++ (C++11 and later) introduced features like smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>), lambda expressions, and multithreading.</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-teal-600 dark:text-teal-400 pt-4 mt-6">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </main>
+    </div>
+    
+    <div id="timer-display" class="hidden fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-2 rounded-lg shadow-2xl border border-teal-500/50">
+        <p class="text-sm">Time on <strong id="section-name" class="text-teal-400"></strong>: <span id="time-spent" class="font-mono font-bold"></span></p>
+    </div>
+
+    <footer class="bg-slate-100 border-t border-slate-200 py-12 mt-20 text-slate-700">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-teal-600">Zeduca</h3>
+                    <p class="text-slate-600">Your journey to knowledge starts here.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="main-page.php#about" class="text-slate-600 hover:text-slate-900">About Us</a></li>
+                        <li class="mb-2"><a href="main-page.php#courses" class="text-slate-600 hover:text-slate-900">Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800">Contact Us</h4>
+                    <ul>
+                        <li class="mb-2 flex items-center"><i class="fas fa-map-marker-alt mr-2 text-teal-600"></i> Greater Noida, UP</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-envelope mr-2 text-teal-600"></i> contact@zeduca.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-600 hover:text-slate-900"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-slate-600 hover:text-slate-900"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 mt-8 pt-6 text-center text-slate-500">
+                <p>&copy; 2025 Zeduca. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarNav = document.getElementById('sidebar-nav');
+            const contentSections = document.querySelectorAll('.content-section');
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const timerDisplay = document.getElementById('timer-display');
+            const sectionNameEl = document.getElementById('section-name');
+            const timeSpentEl = document.getElementById('time-spent');
+            const sidebarToggleButton = document.getElementById('sidebar-toggle-button');
+            const sidebarMenu = document.getElementById('sidebar-menu');
+            const sidebarIcon = document.getElementById('sidebar-icon');
+
+            let timerInterval;
+            let seconds = 0;
+
+            function formatTime(totalSeconds) {
+                const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+                const secs = (totalSeconds % 60).toString().padStart(2, '0');
+                return `${minutes}:${secs}`;
+            }
+
+            function startTimer(sectionName) {
+                if (timerInterval) clearInterval(timerInterval);
+                seconds = 0;
+                sectionNameEl.textContent = sectionName;
+                timeSpentEl.textContent = formatTime(seconds);
+                timerDisplay.classList.remove('hidden');
+
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    timeSpentEl.textContent = formatTime(seconds);
+                }, 1000);
+            }
+            
+            // Mobile sidebar toggle
+            if (sidebarToggleButton) {
+                sidebarToggleButton.addEventListener('click', () => {
+                    sidebarMenu.classList.toggle('hidden');
+                    sidebarIcon.classList.toggle('fa-chevron-down');
+                    sidebarIcon.classList.toggle('fa-chevron-up');
+                });
+            }
+
+            // Start timer for the initially active section
+            const initialActiveLink = document.querySelector('.sidebar-link.active');
+            if (initialActiveLink) {
+                startTimer(initialActiveLink.textContent.trim());
+            }
+
+            sidebarNav.addEventListener('click', (e) => {
+                const clickedLink = e.target.closest('.sidebar-link');
+                if (!clickedLink) return;
+                
+                e.preventDefault();
+                
+                const targetId = clickedLink.dataset.target;
+                const targetSection = document.getElementById(targetId);
+
+                contentSections.forEach(section => section.classList.add('hidden'));
+                if (targetSection) targetSection.classList.remove('hidden');
+
+                sidebarLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.classList.remove('text-white');
+                    link.classList.add('text-slate-700', 'hover:text-slate-900');
+                });
+                clickedLink.classList.add('active', 'text-white');
+                clickedLink.classList.remove('text-slate-700', 'hover:text-slate-900');
+
+                startTimer(clickedLink.textContent.trim());
+
+                // For mobile: hide sidebar after selection
+                if (window.innerWidth < 768) {
+                    sidebarMenu.classList.add('hidden');
+                    sidebarIcon.classList.remove('fa-chevron-up');
+                    sidebarIcon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

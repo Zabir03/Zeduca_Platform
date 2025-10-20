@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" href="image/al.svg">
+    <title>C Programming Language Tutorial - Zeduca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+        .sidebar-link { transition: background-color 0.2s ease, color 0.2s ease; }
+        .sidebar-link.active {
+            background-color: #14b8a6; /* teal-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .sidebar-link:not(.active):hover { background-color: #f1f5f9; /* slate-100 */ }
+        .dark .sidebar-link.active, .dark .sidebar-link:hover {
+             background-color: #14b8a6;
+             color: white;
+        }
+        .dark .sidebar-link:not(.active) {
+            background-color: transparent;
+            color: #cbd5e1;
+        }
+        .content-section h3 {
+            border-left: 3px solid #14b8a6; /* teal-500 */
+            padding-left: 0.75rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        pre {
+            background-color: #f1f5f9; /* slate-100 */
+            border-left: 4px solid #14b8a6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            color: #475569; /* slate-600 */
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+        .dark pre {
+             background-color: #0f172a;
+             color: #e2e8f0;
+        }
+        code { font-family: 'Fira Code', 'Courier New', monospace; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .aspect-video {
+            position: relative;
+            padding-top: 56.25%;
+        }
+        .aspect-video > * {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
+
+    <div class="container mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col md:flex-row gap-8">
+        
+        <aside class="w-full md:w-1/4 lg:w-1/5">
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-4 sticky top-4 md:top-24 shadow-sm border border-slate-200/80 dark:border-slate-700/50">
+                <button id="sidebar-toggle-button" class="md:hidden flex justify-between items-center w-full text-left">
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white">C Programming Topics</h2>
+                    <i id="sidebar-icon" class="fas fa-chevron-down text-slate-500 transition-transform"></i>
+                </button>
+                <h2 class="hidden md:block text-xl font-bold text-slate-800 dark:text-white mb-4">C Programming Topics</h2>
+                <div id="sidebar-menu" class="hidden md:block mt-4 md:mt-0">
+                    <nav id="sidebar-nav" class="flex flex-col space-y-1">
+                        <a href="#" class="sidebar-link active w-full text-left p-3 rounded-md" data-target="intro-c">1. Introduction to C</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="basic-syntax-c">2. Basic Syntax</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="data-types-c">3. Data Types & Variables</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="operators-c">4. Operators</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="control-flow-c">5. Control Flow</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="functions-c">6. Functions</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="arrays-c">7. Arrays</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="strings-c">8. Strings</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="pointers-c">9. Pointers</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="structures-c">10. Structures</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="file-io-c">11. File I/O</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="memory-management-c">12. Dynamic Memory</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="preprocessors-c">13. Preprocessors</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="error-handling-c">14. Error Handling</a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content" class="w-full md:w-3/4 lg:w-4/5">
+            
+            <a href="lang.php" class="text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300 mb-6 inline-block font-semibold"><i class="fas fa-arrow-left mr-2"></i> Back to Language</a>
+            <a href="compiler.php" target="_blank"
+                class="inline-flex items-center bg-gradient-to-r from-teal-500 to-teal-600 
+                hover:from-teal-600 hover:to-teal-700 text-white font-medium 
+                px-3 py-2 rounded-lg shadow-lg transition-transform transform hover:-translate-y-1 
+                hover:shadow-2xl duration-300 mb-6 float-right text-sm">
+                <i class="fas fa-code mr-2"></i>
+                Try Code Editor
+            </a>
+
+            <div class="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-8 md:p-12 border border-slate-200/80 dark:border-slate-700/50">
+                
+                <div id="intro-c" class="content-section space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">1. Introduction to C</h2>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">History & Purpose</h3>
+                    <p class="text-slate-600 dark:text-slate-400">C is a powerful, general-purpose programming language developed in the early 1970s by Dennis Ritchie at Bell Labs. It was primarily designed for implementing system software, particularly the UNIX operating system. It's known for its efficiency and close-to-hardware capabilities.</p>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Key Features</h3>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><strong>Procedural Language:</strong> C focuses on functions and procedures.</li>
+                        <li><strong>Fast & Efficient:</strong> Offers direct memory access and machine-level control.</li>
+                        <li><strong>Portable:</strong> C programs can be compiled and run on various hardware platforms with minimal changes.</li>
+                        <li><strong>Rich Set of Libraries:</strong> Provides standard functions for common tasks.</li>
+                        <li><strong>Mid-level Language:</strong> Bridges the gap between low-level (assembly) and high-level languages.</li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="basic-syntax-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">2. Basic Syntax & "Hello, World!"</h2>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Program Structure</h3>
+                    <p class="text-slate-600 dark:text-slate-400">A basic C program includes header files, the `main()` function, and statements. Comments are essential for readability.</p>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt; // Preprocessor directive
+
+int main() { // Entry point of the program
+    // This is a comment
+    printf("Hello, World!\n"); // Print to console
+    return 0; // Indicate success
+}</code></pre>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2 mt-4">
+                        <li><code>#include &lt;stdio.h&gt;</code>: Includes the standard I/O library for functions like <code>printf</code>.</li>
+                        <li><code>int main()</code>: The entry point of every C program.</li>
+                        <li><code>printf()</code>: Used to display output on the console.</li>
+                        <li><code>\n</code>: Newline character.</li>
+                        <li><code>return 0;</code>: Indicates successful execution of the program.</li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div> 
+
+                <div id="data-types-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">3. Data Types and Variables</h2>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Variables</h3>
+                    <p class="text-slate-600 dark:text-slate-400">A variable is a name given to a memory location that stores a value. Its value can change during program execution. Before using a variable, you must declare its type.</p>
+                    <pre><code class="language-c">int age = 30;
+float weight = 65.5;
+char grade = 'B';
+double pi = 3.1415926535;
+</code></pre>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Common Data Types</h3>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2 mt-4">
+                        <li><code>int</code>: Stores whole numbers (e.g., -5, 0, 100).</li>
+                        <li><code>float</code>: Stores single-precision floating-point numbers.</li>
+                        <li><code>double</code>: Stores double-precision floating-point numbers.</li>
+                        <li><code>char</code>: Stores a single character (e.g., 'A', '$').</li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="operators-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">4. Operators</h2>
+                     <p class="text-slate-600 dark:text-slate-400">Operators are symbols that tell the compiler to perform specific mathematical or logical manipulations.</p>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Types of Operators</h3>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><strong>Arithmetic:</strong> +, -, *, /, %</li>
+                        <li><strong>Relational:</strong> ==, !=, >, <, >=, <=</li>
+                        <li><strong>Logical:</strong> &&, ||, !</li>
+                        <li><strong>Assignment:</strong> =, +=, -=, *=, /=</li>
+                        <li><strong>Bitwise:</strong> &, |, ^, ~, <<, >></li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                     <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="control-flow-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">5. Control Flow</h2>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Conditional Statements</h3>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><code>if, else, else if</code>: Execute code based on conditions.</li>
+                        <li><code>switch</code>: Multi-way branch statement.</li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Looping Statements</h3>
+                     <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><code>for</code>: Execute a block of code a known number of times.</li>
+                        <li><code>while</code>: Execute as long as a condition is true.</li>
+                        <li><code>do-while</code>: Executes at least once.</li>
+                    </ul>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div id="functions-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">6. Functions</h2>
+                    <p class="text-slate-600 dark:text-slate-400">A function is a block of code that performs a specific task. They make code reusable and modular.</p>
+                    <pre><code class="language-c">// Function declaration (prototype)
+int add(int a, int b);
+
+int main() {
+    int sum = add(5, 10); // Function call
+    printf("Sum is: %d\n", sum);
+    return 0;
+}
+
+// Function definition
+int add(int a, int b) {
+    return a + b;
+}
+</code></pre>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="arrays-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">7. Arrays</h2>
+                    <p class="text-slate-600 dark:text-slate-400">An array is a fixed-size collection of elements of the same data type stored in contiguous memory locations.</p>
+                    <pre><code class="language-c">int numbers[5] = {10, 20, 30, 40, 50};
+printf("The third element is %d\n", numbers[2]); // Accessing element at index 2
+</code></pre>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="strings-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">8. Strings</h2>
+                    <p class="text-slate-600 dark:text-slate-400">In C, strings are arrays of characters ending with a null character `\0`. The `<string.h>` library provides useful functions.</p>
+                    <pre><code class="language-c">#include <string.h>
+
+char greeting[50] = "Hello";
+strcat(greeting, " World!");
+printf("%s\n", greeting); // Prints "Hello World!"
+</code></pre>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pointers-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">9. Pointers</h2>
+                    <p class="text-slate-600 dark:text-slate-400">A pointer is a variable that stores the memory address of another variable. It's one of C's most powerful features.</p>
+                    <pre><code class="language-c">int num = 10;
+int *ptr = &num; // ptr holds the address of num
+
+printf("Address: %p\n", ptr);
+printf("Value: %d\n", *ptr); // Dereferencing to get the value
+</code></pre>
+                     <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="structures-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">10. Structures</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Structures (<code>struct</code>) allow you to group different data types into a single user-defined type.</p>
+                    <pre><code class="language-c">struct Person {
+    char name[50];
+    int age;
+};
+
+struct Person p1;
+strcpy(p1.name, "Alice");
+p1.age = 30;
+</code></pre>
+                     <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="file-io-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">11. File I/O</h2>
+                    <p class="text-slate-600 dark:text-slate-400">C provides functions to read from and write to files using the <code>FILE</code> pointer.</p>
+                    <pre><code class="language-c">#include <stdio.h>
+
+FILE *fptr;
+fptr = fopen("filename.txt", "w"); // "w" for write mode
+fprintf(fptr, "Writing to a file.");
+fclose(fptr);
+</code></pre>
+                    <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="memory-management-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">12. Dynamic Memory Management</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Allows you to allocate memory at runtime. Functions are in <code>&lt;stdlib.h&gt;</code>.</p>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><code>malloc()</code>: Allocates a block of memory of the specified size.</li>
+                        <li><code>calloc()</code>: Allocates memory and initializes it to zero.</li>
+                        <li><code>realloc()</code>: Re-sizes a previously allocated memory block.</li>
+                        <li><code>free()</code>: De-allocates memory to prevent memory leaks.</li>
+                    </ul>
+                     <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="preprocessors-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">13. Preprocessors</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Preprocessor directives are instructions for the compiler that are processed before the actual compilation. They start with a `#` symbol.</p>
+                     <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><code>#include</code>: Includes a header file.</li>
+                        <li><code>#define</code>: Creates a macro or a symbolic constant.</li>
+                        <li><code>#ifdef, #ifndef, #endif</code>: Conditional compilation.</li>
+                    </ul>
+                     <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="error-handling-c" class="content-section hidden space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">14. Error Handling</h2>
+                    <p class="text-slate-600 dark:text-slate-400">C doesn't have built-in exception handling like C++. Errors are typically handled by checking return values of functions and using the global `errno` variable.</p>
+                     <h3 class="text-2xl font-bold text-teal-500 dark:text-teal-400">Video Explanation</h3>
+                    <div class="aspect-video bg-black rounded-lg overflow-hidden relative group cursor-pointer">
+                        <img src="https://placehold.co/1280x720/1e293b/5eead4?text=Watch+Tutorial" alt="Video Placeholder" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="timer-display" class="hidden fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-2 rounded-lg shadow-2xl border border-teal-500/50">
+        <p class="text-sm">Time on <strong id="section-name" class="text-teal-400"></strong>: <span id="time-spent" class="font-mono font-bold"></span></p>
+    </div>
+
+   <footer class="bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-12 mt-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-teal-600 dark:text-teal-500">Zeduca</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Your journey to knowledge starts here.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="main-page.php#about" class="text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white">About Us</a></li>
+                        <li class="mb-2"><a href="main-page.php#courses" class="text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white">Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul>
+                        <li class="mb-2 flex items-center"><i class="fas fa-map-marker-alt mr-2 text-teal-600 dark:text-teal-500"></i> Greater Noida, UP</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-envelope mr-2 text-teal-600 dark:text-teal-500"></i> contact@zeduca.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-700 mt-8 pt-6 text-center text-slate-500 dark:text-slate-500">
+                <p>&copy; 2025 Zeduca. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-toggle-sun');
+        const moonIcon = document.getElementById('theme-toggle-moon');
+        
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(sunIcon) sunIcon.classList.add('hidden');
+                if(moonIcon) moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(sunIcon) sunIcon.classList.remove('hidden');
+                if(moonIcon) moonIcon.classList.add('hidden');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme(prefersDark ? 'dark' : 'light');
+        }
+
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const newTheme = isDark ? 'light' : 'dark';
+                localStorage.setItem('theme', newTheme);
+                applyTheme(newTheme);
+            });
+        }
+        
+        // --- Sidebar Accordion Logic for Mobile ---
+        const sidebarToggleButton = document.getElementById('sidebar-toggle-button');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const sidebarIcon = document.getElementById('sidebar-icon');
+        if (sidebarToggleButton) {
+            sidebarToggleButton.addEventListener('click', () => {
+                sidebarMenu.classList.toggle('hidden');
+                sidebarIcon.classList.toggle('rotate-180');
+            });
+        }
+
+        // --- Timer Logic ---
+        const timerDisplay = document.getElementById('timer-display');
+        const sectionNameEl = document.getElementById('section-name');
+        const timeSpentEl = document.getElementById('time-spent');
+        let timerInterval;
+        let seconds = 0;
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${secs}`;
+        }
+
+        function startTimer(sectionName) {
+            if (timerInterval) clearInterval(timerInterval);
+            seconds = 0;
+            sectionNameEl.textContent = sectionName;
+            timeSpentEl.textContent = formatTime(seconds);
+            timerDisplay.classList.remove('hidden');
+
+            timerInterval = setInterval(() => {
+                seconds++;
+                timeSpentEl.textContent = formatTime(seconds);
+            }, 1000);
+        }
+
+        // --- Sidebar Navigation Logic ---
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const contentSections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const mainContent = document.getElementById('main-content');
+
+        if(sidebarNav) {
+            const initialActiveLink = document.querySelector('.sidebar-link.active');
+            if (initialActiveLink) {
+                startTimer(initialActiveLink.textContent.trim());
+            }
+
+            sidebarNav.addEventListener('click', (e) => {
+                const clickedLink = e.target.closest('.sidebar-link');
+                if (!clickedLink) return;
+                
+                e.preventDefault();
+
+                const targetId = clickedLink.dataset.target;
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    contentSections.forEach(section => section.classList.add('hidden'));
+                    targetSection.classList.remove('hidden');
+                }
+
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                clickedLink.classList.add('active');
+
+                startTimer(clickedLink.textContent.trim());
+
+                if (window.innerWidth < 768) {
+                    sidebarMenu.classList.add('hidden');
+                    sidebarIcon.classList.remove('rotate-180');
+                    mainContent.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

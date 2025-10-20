@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" href="image/al.svg">
+    <title>Computer Network Guide - Zeduca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+        .sidebar-link { transition: background-color 0.2s ease, color 0.2s ease; }
+        .sidebar-link.active {
+            background-color: #14b8a6; /* teal-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .sidebar-link:not(.active):hover { background-color: #f1f5f9; /* slate-100 */ }
+        .dark .sidebar-link.active, .dark .sidebar-link:hover {
+             background-color: #14b8a6;
+             color: white;
+        }
+        .dark .sidebar-link:not(.active) {
+            background-color: transparent;
+            color: #cbd5e1;
+        }
+        .content-section h2 {
+            border-left: 4px solid #14b8a6; /* teal-500 */
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+
+    <div class="container mx-auto px-4 sm:px-6 py-8 md:py-12 flex flex-col md:flex-row gap-8">
+        
+        <aside class="w-full md:w-1/4 lg:w-1/5">
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-4 sticky top-4 md:top-24 shadow-sm border border-slate-200/80 dark:border-slate-700/50">
+                <button id="sidebar-toggle-button" class="md:hidden flex justify-between items-center w-full text-left">
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white">Network Topics</h2>
+                    <i id="sidebar-icon" class="fas fa-chevron-down text-slate-500 transition-transform"></i>
+                </button>
+                <h2 class="hidden md:block text-xl font-bold text-slate-800 dark:text-white mb-4">Network Topics</h2>
+                <div id="sidebar-menu" class="hidden md:block mt-4 md:mt-0">
+                    <nav id="sidebar-nav" class="flex flex-col space-y-1">
+                        <a href="#" class="sidebar-link active w-full text-left p-3 rounded-md" data-target="intro-cn">Introduction</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="models-cn">Network Models</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="physical-cn">Physical Layer</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="datalink-cn">Data Link Layer</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="network-cn">Network Layer</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="transport-cn">Transport Layer</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="application-cn">Application Layer</a>
+                        <a href="#" class="sidebar-link w-full text-left p-3 rounded-md" data-target="security-cn">Network Security</a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content" class="w-full md:w-3/4 lg:w-4/5">
+             <div class="text-left mb-12">
+                <a href="CN-view.php" class="text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300 mb-4 inline-block font-semibold"><i class="fas fa-arrow-left mr-2"></i> Back to Courses</a>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">The Complete Guide to Computer Networks</h1>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">From LANs to the OSI Model, explore the backbone of the digital world.</p>
+            </div>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl p-8 md:p-12">
+                
+                <div id="intro-cn" class="content-section space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">1. Introduction to Computer Networks</h2>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Definition:</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">A computer network is a set of computers and devices connected to share resources and exchange data.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Types of Networks:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>LAN:</strong> Small area (office, building). High speed.</li>
+                            <li><strong>WAN:</strong> Covers countries/continents (e.g., Internet).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Topologies:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Bus:</strong> Single backbone, cheap, but one failure crashes the network.</li>
+                            <li><strong>Star:</strong> Central hub/switch, easy to manage, but a single point of failure.</li>
+                            <li><strong>Ring:</strong> Token passing, predictable, but one failure breaks the network.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Compare LAN vs WAN.</li>
+                            <li>Explain the pros and cons of Star vs Bus topology.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                 <div id="models-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">2. Network Models</h2>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">OSI Model (7 Layers)</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2 mt-2">
+                            <li><strong>Physical:</strong> Raw bits transmission (cables, hubs).</li>
+                            <li><strong>Data Link:</strong> Error detection, framing (switches).</li>
+                            <li><strong>Network:</strong> Routing, logical addressing (IP, routers).</li>
+                            <li><strong>Transport:</strong> Reliability, error recovery (TCP, UDP).</li>
+                            <li><strong>Session:</strong> Manages communication sessions.</li>
+                            <li><strong>Presentation:</strong> Data formatting, encryption.</li>
+                            <li><strong>Application:</strong> End-user services (HTTP, FTP, DNS).</li>
+                        </ul>
+                    </div>
+                    <p class="bg-teal-50 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 p-3 rounded-lg text-center font-mono">👉 Mnemonic: Please Do Not Throw Sausage Pizza Away</p>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Difference between OSI vs TCP/IP models.</li>
+                            <li>What are the functions of the Transport Layer?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="physical-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">3. Physical Layer</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Responsible for transmission of raw bits over a physical medium.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Switching Techniques:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Circuit Switching:</strong> Dedicated path (e.g., traditional telephone network).</li>
+                            <li><strong>Packet Switching:</strong> Data broken into packets, sent independently (e.g., the Internet). More efficient.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Compare Circuit vs Packet Switching.</li>
+                            <li>What is the difference between Fiber Optic and Copper cables?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="datalink-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">4. Data Link Layer</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Ensures reliable transmission between directly connected nodes using MAC addresses.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Flow Control:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Stop-and-Wait:</strong> Send one frame, wait for acknowledgement (ACK).</li>
+                            <li><strong>Sliding Window:</strong> Allows multiple frames to be sent before waiting for an ACK.</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">MAC Protocols:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>CSMA/CD:</strong> Used in Ethernet (detects collisions).</li>
+                            <li><strong>CSMA/CA:</strong> Used in WiFi (avoids collisions).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>How does CRC (Cyclic Redundancy Check) detect errors?</li>
+                            <li>What is the difference between CSMA/CD and CSMA/CA?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="network-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">5. Network Layer</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Responsible for routing packets across multiple networks using logical (IP) addressing.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">IP Addressing:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>IPv4:</strong> 32-bit address (e.g., 192.168.1.1).</li>
+                            <li><strong>IPv6:</strong> 128-bit address, provides a much larger address space.</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Key Protocols:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>IP:</strong> Internet Protocol, for addressing and routing.</li>
+                            <li><strong>ARP:</strong> Address Resolution Protocol (maps IP to MAC address).</li>
+                            <li><strong>ICMP:</strong> Internet Control Message Protocol (used by tools like `ping`).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Explain the difference between IPv4 and IPv6.</li>
+                            <li>How does ARP work?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="transport-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">6. Transport Layer</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Provides end-to-end communication between hosts.</p>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">TCP (Transmission Control Protocol)</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Reliable & Connection-Oriented:</strong> Uses a 3-way handshake (SYN, SYN-ACK, ACK) to establish a connection.</li>
+                            <li><strong>Flow & Congestion Control:</strong> Manages data flow to prevent network overload.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mt-4 mb-2">UDP (User Datagram Protocol)</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>Unreliable & Connectionless:</strong> Faster, but no guarantee of delivery or order.</li>
+                            <li>Used for video streaming, VoIP, and gaming.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Explain TCP vs UDP. When would you use one over the other?</li>
+                            <li>Describe the TCP 3-way handshake.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="application-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">7. Application Layer</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Provides services for end-user applications.</p>
+                     <div>
+                        <h3 class="text-xl font-semibold text-teal-500 dark:text-teal-400 mb-2">Important Protocols:</h3>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                            <li><strong>HTTP/HTTPS:</strong> Web browsing.</li>
+                            <li><strong>FTP:</strong> File transfer.</li>
+                            <li><strong>SMTP, POP3, IMAP:</strong> Email.</li>
+                            <li><strong>DNS:</strong> Converts domain names to IP addresses.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Explain the difference between HTTP and HTTPS.</li>
+                            <li>How does DNS work?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                 <div id="security-cn" class="content-section hidden space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">8. Network Security</h2>
+                    <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
+                        <li><strong>Goals (CIA Triad):</strong> Confidentiality, Integrity, Availability.</li>
+                        <li><strong>Encryption:</strong> Symmetric (one key) vs. Asymmetric (public/private key).</li>
+                        <li><strong>Firewalls:</strong> Filter incoming and outgoing network traffic.</li>
+                    </ul>
+                    <div class="bg-slate-100 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-teal-500">
+                        <h4 class="font-bold text-lg text-slate-800 dark:text-white">📌 Interview Questions:</h4>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 mt-2">
+                            <li>Explain Symmetric vs Asymmetric Encryption.</li>
+                            <li>What is a firewall and what does it do?</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="timer-display" class="hidden fixed bottom-5 right-5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white px-4 py-2 rounded-lg shadow-2xl border border-slate-300 dark:border-teal-500/50">
+        <p class="text-sm">Time on <strong id="section-name" class="text-teal-600 dark:text-teal-400"></strong>: <span id="time-spent" class="font-mono font-bold"></span></p>
+    </div>
+
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-12 mt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-teal-500">Zeduca</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Your journey to knowledge starts here.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="main-page.php#about" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">About Us</a></li>
+                        <li class="mb-2"><a href="main-page.php#courses" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Courses</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Contact Us</h4>
+                    <ul class="text-slate-600 dark:text-slate-400">
+                        <li class="mb-2 flex items-center"><i class="fas fa-map-marker-alt mr-2 text-teal-500"></i> Greater Noida, UP</li>
+                        <li class="mb-2 flex items-center"><i class="fas fa-envelope mr-2 text-teal-500"></i> contact@zeduca.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-slate-800 dark:text-white">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-700 mt-8 pt-6 text-center text-slate-500">
+                <p>&copy; 2025 Zeduca. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-toggle-sun');
+        const moonIcon = document.getElementById('theme-toggle-moon');
+        
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(sunIcon) sunIcon.classList.add('hidden');
+                if(moonIcon) moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(sunIcon) sunIcon.classList.remove('hidden');
+                if(moonIcon) moonIcon.classList.add('hidden');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme(prefersDark ? 'dark' : 'light');
+        }
+
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const newTheme = isDark ? 'light' : 'dark';
+                localStorage.setItem('theme', newTheme);
+                applyTheme(newTheme);
+            });
+        }
+
+        // --- Sidebar Accordion Logic for Mobile ---
+        const sidebarToggleButton = document.getElementById('sidebar-toggle-button');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const sidebarIcon = document.getElementById('sidebar-icon');
+        if (sidebarToggleButton) {
+            sidebarToggleButton.addEventListener('click', () => {
+                sidebarMenu.classList.toggle('hidden');
+                sidebarIcon.classList.toggle('rotate-180');
+            });
+        }
+        
+        // --- Timer Logic ---
+        const timerDisplay = document.getElementById('timer-display');
+        const sectionNameEl = document.getElementById('section-name');
+        const timeSpentEl = document.getElementById('time-spent');
+        let timerInterval;
+        let seconds = 0;
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${secs}`;
+        }
+
+        function startTimer(sectionName) {
+            if (timerInterval) clearInterval(timerInterval);
+            seconds = 0;
+            sectionNameEl.textContent = sectionName;
+            timeSpentEl.textContent = formatTime(seconds);
+            timerDisplay.classList.remove('hidden');
+
+            timerInterval = setInterval(() => {
+                seconds++;
+                timeSpentEl.textContent = formatTime(seconds);
+            }, 1000);
+        }
+
+        // --- Sidebar Navigation Logic ---
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const contentSections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const mainContent = document.getElementById('main-content');
+
+        if(sidebarNav) {
+            const initialActiveLink = document.querySelector('.sidebar-link.active');
+            if (initialActiveLink) {
+                startTimer(initialActiveLink.textContent.trim());
+            }
+
+            sidebarNav.addEventListener('click', (e) => {
+                const clickedLink = e.target.closest('.sidebar-link');
+                if (!clickedLink) return;
+                
+                e.preventDefault();
+
+                const targetId = clickedLink.dataset.target;
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    contentSections.forEach(section => section.classList.add('hidden'));
+                    targetSection.classList.remove('hidden');
+                }
+
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                clickedLink.classList.add('active');
+
+                startTimer(clickedLink.textContent.trim());
+
+                if (window.innerWidth < 768) {
+                    sidebarMenu.classList.add('hidden');
+                    sidebarIcon.classList.remove('rotate-180');
+                    mainContent.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
